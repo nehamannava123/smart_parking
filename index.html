@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Parking System</title>
+
+    <style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url('https://images.unsplash.com/photo-1506521781263-d8422e82f27a');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    transition: 0.5s;
+}
+
+header {
+    padding: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    background-color: rgba(0,0,0,0.6);
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 20px;
+    font-size: 18px;
+}
+
+nav a:hover {
+    color: yellow;
+}
+
+.btn {
+    padding: 10px 20px;
+    background-color: orange;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: darkorange;
+}
+
+.slot-container{
+    display:grid;
+    grid-template-columns:repeat(5,80px);
+    gap:15px;
+    justify-content:center;
+    margin:30px;
+}
+
+.slot{
+    width:80px;
+    height:80px;
+    background:green;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.occupied{
+    background:red;
+    pointer-events:none;
+}
+
+.selected{
+    background:orange;
+}
+
+input{
+    padding:8px;
+    margin:5px;
+}
+
+.gallery img {
+    width: 250px;
+    height: 170px;
+    margin: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px black;
+}
+
+footer {
+    margin-top: 50px;
+    background-color: rgba(0,0,0,0.8);
+    padding: 15px;
+}
+
+.darkmode {
+    background: white;
+    color: black;
+}
+</style>
+</head>
+
+<body>
+
+<header>SMART PARKING SYSTEM</header>
+
+<audio id="bgSound" autoplay loop muted>
+    <source src="Race Car 4.mp3" type="audio/mp3">
+</audio>
+
+<button onclick="enableSound()">Enable Sound</button>
+
+<script>
+function enableSound() {
+    let audio = document.getElementById("bgSound");
+    audio.muted = false;
+    audio.play();
+}
+</script>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="register.html">Register</a>
+    <a href="login.html">Login</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<h2>Find & Book Parking Slots Instantly</h2>
+<p>Smart, Fast and Secure Parking Solution for Smart Cities</p>
+
+<button class="btn" onclick="toggleMode()">Toggle Dark/Light</button>
+
+<h2>Available Slots: <span id="availableCount"></span></h2>
+
+<!-- SLOT GRID -->
+<div class="slot-container" id="slots"></div>
+
+<!-- BOOKING FORM -->
+<h3>Book Slot</h3>
+<input type="text" id="username" placeholder="Enter Name"><br>
+<input type="number" id="hours" placeholder="Hours"><br>
+<button class="btn" onclick="bookSlot()">Confirm Booking</button>
+
+<h3>Total Price: ₹<span id="price">0</span></h3>
+
+<!-- BOOKING HISTORY -->
+<h3>Booking History</h3>
+<ul id="historyList"></ul>
+
+<!-- GALLERY -->
+<div class="gallery">
+    <h2>Parking Gallery</h2>
+    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70">
+    <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a">
+    <img src="https://images.unsplash.com/photo-1486006920555-c77dcf18193c">
+</div>
+
+<script>
+let totalSlots = 15;
+let pricePerHour = 20;
+let selectedSlot = null;
+let availableSlots = totalSlots;
+
+let slotsContainer = document.getElementById("slots");
+
+function createSlots(){
+    for(let i=1;i<=totalSlots;i++){
+        let div = document.createElement("div");
+        div.classList.add("slot");
+        div.innerText = "S"+i;
+        div.onclick = function(){selectSlot(div);}
+        slotsContainer.appendChild(div);
+    }
+    updateCount();
+}
+
+function selectSlot(slot){
+    if(selectedSlot){
+        selectedSlot.classList.remove("selected");
+    }
+    selectedSlot = slot;
+    slot.classList.add("selected");
+}
+
+function bookSlot(){
+    let name = document.getElementById("username").value;
+    let hours = document.getElementById("hours").value;
+
+    if(!selectedSlot || name=="" || hours==""){
+        alert("Please fill all details and select slot");
+        return;
+    }
+
+    let total = hours * pricePerHour;
+    document.getElementById("price").innerText = total;
+
+    alert("Payment Successful ✅");
+
+    selectedSlot.classList.remove("selected");
+    selectedSlot.classList.add("occupied");
+
+    availableSlots--;
+    updateCount();
+
+    let historyItem = document.createElement("li");
+    historyItem.innerText = name + " booked " + selectedSlot.innerText + 
+                            " for " + hours + " hrs | ₹" + total;
+    document.getElementById("historyList").appendChild(historyItem);
+
+    selectedSlot = null;
+}
+
+function updateCount(){
+    document.getElementById("availableCount").innerText = availableSlots;
+}
+
+function toggleMode(){
+    document.body.classList.toggle("darkmode");
+}
+
+function enableSound(){
+    let audio = document.getElementById("bgSound");
+    audio.muted = false;
+    audio.play();
+}
+
+createSlots();
+</script>
+
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                        url('https://images.unsplash.com/photo-1506521781263-d8422e82f27a');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        header {
+            padding: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            background-color: rgba(0,0,0,0.6);
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 20px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: yellow;
+            font-size: 20px;
+        }
+
+        .hero {
+            padding: 60px 20px;
+        }
+
+        .hero h2 {
+            font-size: 40px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            background-color: orange;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: darkorange;
+            transform: scale(1.05);
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .feature-box {
+            background-color: rgba(255,255,255,0.1);
+            width: 250px;
+            margin: 15px;
+            padding: 20px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .feature-box:hover {
+            background-color: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+
+        .feature-box img {
+            width: 60px;
+            margin-bottom: 10px;
+        }
+
+        .gallery {
+            margin-top: 50px;
+        }
+
+        .gallery img {
+            width: 250px;
+            height: 170px;
+            margin: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px black;
+            transition: 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            margin-top: 50px;
+            background-color: rgba(0,0,0,0.8);
+            padding: 15px;
+        }
+
+        .sound-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            background: orange;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .sound-btn:hover {
+            background: darkorange;
+        }
+    </style>
+</head>
+
+<body>
+</script>
+
+<div class="hero">
+    <h2>Find & Book Parking Slots Instantly</h2>
+    <p>Smart, Fast and Secure Parking Solution for Smart Cities</p>
+    <button class="btn" onclick="window.location.href='register.html'">
+        Get Started
+    </button>
+</div>
+
+<div class="features">
+
+    <div class="feature-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png"><br><br>
+        <a href="C:\Users\INDUMATHI\OneDrive\Desktop\html tutorial\availability.html">Availability</a>
+        <h3>Live Availability</h3>
+        <p>Check real-time parking slot status instantly.</p>
+        <button class="btn" onclick="window.location.href='availability.html'">
+            Check Now
+        </button>
+    </div>
+
+    <div class="feature-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png">
+        <h3>Easy Booking</h3>
+        <p>Reserve your parking slot in seconds.</p>
+        <button class="btn" onclick="window.location.href='booking.html'">
+            Book Now
+        </button>
+    </div>
+
+    <div class="feature-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/891/891462.png">
+        <h3>Secure System</h3>
+        <p>Safe and reliable booking platform.</p>
+    </div>
+
+</div>
+
+<div class="gallery">
+    <h2>Parking Gallery</h2>
+    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70">
+    <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a">
+    <img src="https://images.unsplash.com/photo-1486006920555-c77dcf18193c">
+</div>
+
+<footer>
+    © 2026 Smart Parking System | Developed by smart parking developer
+</footer>
+
+</body>
+</html>

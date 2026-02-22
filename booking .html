@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Parking Slot - Smart Parking System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                        url("C:\Users\INDUMATHI\OneDrive\Desktop\html");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        header {
+            padding: 20px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav {
+            background-color: rgba(0,0,0,0.6);
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 20px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        .booking-container {
+            background-color: rgba(255,255,255,0.1);
+            width: 420px;
+            margin: 60px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px black;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        label {
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            background-color: orange;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: darkorange;
+            transform: scale(1.05);
+        }
+
+        footer {
+            margin-top: 40px;
+            background-color: rgba(0,0,0,0.8);
+            padding: 15px;
+        }
+    </style>
+
+    <script>
+        function getSlotFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const slot = params.get("slot");
+            if(slot){
+                document.getElementById("slot").value = slot;
+            }
+        }
+
+        function confirmBooking() {
+            alert("🎉 Parking Slot Booked Successfully!");
+            return true;
+        }
+
+        window.onload = getSlotFromURL;
+    </script>
+
+</head>
+
+<body>
+
+<header>
+    🚗 SMART PARKING SYSTEM
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="availability.html">Availability</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<div class="booking-container">
+
+    <h2>Book Your Parking Slot</h2>
+
+    <form onsubmit="return confirmBooking()">
+
+        <input type="text" placeholder="Full Name" required>
+
+        <input type="text" placeholder="Vehicle Number" required>
+
+        <label>Select Parking Slot</label><br>
+        <select id="slot" required>
+            <option value="">Select Slot</option>
+            <option value="P1">P1</option>
+            <option value="P2">P2</option>
+            <option value="P3">P3</option>
+            <option value="P4">P4</option>
+        </select>
+
+        <label>Select Date</label><br>
+        <input type="date" required>
+
+        <label>Select Time</label><br>
+        <input type="time" required>
+
+        <br><br>
+
+        <tr>
+    <td>P3</td>
+    <td class="available">Available</td>
+    <td>
+        <a href="C:\Users\INDUMATHI\OneDrive\Desktop\html">
+            <button class="btn">Book</button>
+        </a>
+    </td>
+</tr>
+
+
+        <button class="btn" type="submit">Confirm Booking</button>
+
+    </form>
+
+</div>
+
+<footer>
+    © 2026 Smart Parking System |  Developed by smart parking developer
+</footer>
+</footer>
+
+</body>
+</html>
